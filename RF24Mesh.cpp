@@ -189,6 +189,19 @@ bool ESBMesh<network_t, radio_t>::checkConnection()
 /*****************************************************/
 
 template<class network_t, class radio_t>
+bool ESBMesh<network_t, radio_t>::ensureConnection(uint8_t channel, rf24_datarate_e data_rate, uint32_t timeout)
+{
+    if (!checkConnection()) {
+        if (renewAddress(timeout) == MESH_DEFAULT_ADDRESS) {
+            return begin(channel, data_rate, timeout);
+        }
+    }
+    return true;
+}
+
+/*****************************************************/
+
+template<class network_t, class radio_t>
 int16_t ESBMesh<network_t, radio_t>::getAddress(uint8_t nodeID)
 { // Master will return and send 00 address for a nodeID with address 0, -1 if not found
 
