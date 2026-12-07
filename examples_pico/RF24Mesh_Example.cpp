@@ -66,15 +66,9 @@ void loop()
 
         if (!mesh.write(&displayTimer, 'M', sizeof(displayTimer))) {
             // If a write fails, check connectivity to the mesh network
-            if (!mesh.checkConnection()) {
-                // The address could be refreshed per a specified timeframe or only when sequential writes fail, etc.
-                do {
-                    printf("Renewing Address...\n");
-                } while (mesh.renewAddress() == MESH_DEFAULT_ADDRESS);
-            }
-            else {
-                printf("Send fail, Test OK\n");
-            }
+            do {
+                printf("Verifying connectivity...\n");
+            } while (!mesh.ensureConnection());
         }
         else {
             printf("Send OK: %u\n", displayTimer);

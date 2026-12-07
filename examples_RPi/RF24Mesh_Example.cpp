@@ -57,11 +57,10 @@ int main(int argc, char** argv)
             if (!mesh.write(&displayTimer, 'M', sizeof(displayTimer)))
             {
                 // If a write fails, check connectivity to the mesh network
-                if (!mesh.checkConnection())
+                if (!mesh.ensureConnection())
                 {
-                    // The address could be refreshed per a specified timeframe or only when sequential writes fail, etc.
-                    printf("Renewing Address\n");
-                    mesh.renewAddress();
+                    // The address could not be refreshed
+                    printf("Connection fail\n");
                 }
                 else
                 {

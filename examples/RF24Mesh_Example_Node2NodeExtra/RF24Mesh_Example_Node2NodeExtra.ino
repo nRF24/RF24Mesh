@@ -136,13 +136,9 @@ void loop() {
     // Send an 'M' type to other Node containing the current millis()
     if (!mesh.write(&millisTimer, 'M', sizeof(millisTimer), otherNodeID)) {
       Serial.println(F("Send fail"));
-      if (!mesh.checkConnection()) {
-        do {
-          Serial.println(F("Reconnecting to mesh network..."));
-        } while (mesh.renewAddress() == MESH_DEFAULT_ADDRESS);
-      } else {
-        Serial.println(F("Send fail, Test OK"));
-      }
+      do {
+        Serial.println(F("Ensuring connectivity to mesh network..."));
+      } while (!mesh.ensureConnection());
     } else {
       Serial.print(F("Send OK: "));
       Serial.println(millisTimer);

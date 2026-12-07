@@ -204,6 +204,20 @@ public:
     bool checkConnection();
 
     /**
+     * Tests connectivity of this node to the mesh and restores as required
+     * @note If this function fails, it should be called again, since mesh connectivity has failed
+     *
+     * This function will call checkConnection() to ensure connectivity with this nodes's parent
+     * If checkConnection fails, it will then call renewAddress()
+     * If renewing the address fails, it will then call begin() to restart the mesh
+     *
+     * @return
+     * - True if connected or this is the master node
+     * - Fails if not connected, mesh is not responding
+     */
+    bool ensureConnection(uint8_t channel = MESH_DEFAULT_CHANNEL, rf24_datarate_e data_rate = RF24_1MBPS, uint32_t timeout = MESH_RENEWAL_TIMEOUT);
+
+    /**
      * Releases the currently assigned address lease. Useful for nodes that will be sleeping etc.
      * @note Nodes should ensure that addresses are released successfully prior to going offline.
      * @return True if successfully released, otherwise false.
