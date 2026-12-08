@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 <!-- markdownlint-disable MD024 -->
 
+## [2.1.2] - 2026-12-08
+
+### <!-- 1 --> 🚀 Added
+
+- Support encryption by \@TMRh20 in [#272](https://github.com/nRF24/RF24Mesh/pull/272)
+- Add ensureConnection function by \@TMRh20 in [#277](https://github.com/nRF24/RF24Mesh/pull/277)
+
+### <!-- 9 --> 🗨️ Changed
+
+- Update CMakeLists.txt by \@TMRh20 in [#273](https://github.com/nRF24/RF24Mesh/pull/273)
+- Update README.md by \@TMRh20 in [#274](https://github.com/nRF24/RF24Mesh/pull/274)
+- Update per \#251 by \@TMRh20 in [#276](https://github.com/nRF24/RF24Mesh/pull/276)
+
+[2.1.2]: https://github.com/nRF24/RF24Mesh/compare/v2.1.1...v2.1.2
+
+Full commit diff: [`v2.1.1...v2.1.2`][2.1.2]
+
 ## [2.1.1] - 2026-06-06
 
 ### <!-- 1 --> 🚀 Added
@@ -19,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Include network after nrf_to_nrf by \@TMRh20 in [#269](https://github.com/nRF24/RF24Mesh/pull/269)
 - Replace rollover-unsafe `millis()` deadlines with elapsed-time checks by \@Copilot in [#270](https://github.com/nRF24/RF24Mesh/pull/270)
 - Handle addrList allocation failures safely in RF24Mesh master nodes by \@Copilot in [#266](https://github.com/nRF24/RF24Mesh/pull/266)
+- Bump version to v2.1.1 by \@TMRh20 in [`18ab343`](https://github.com/nRF24/RF24Mesh/commit/18ab343beae7b34a0a24c9cd95bed0e2c1d8f242)
 
 [2.1.1]: https://github.com/nRF24/RF24Mesh/compare/v2.1.0...v2.1.1
 
