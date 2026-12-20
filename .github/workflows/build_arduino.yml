@@ -107,3 +107,4 @@ jobs:
       pull-requests: write
     if: github.event_name == 'pull_request'
     uses: nRF24/.github/.github/workflows/arduino_size_deltas.yaml@main
+    secrets: inherit

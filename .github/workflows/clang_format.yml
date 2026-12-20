@@ -15,6 +15,7 @@ concurrency:
 jobs:
   check:
     uses: nRF24/.github/.github/workflows/cpp_lint.yaml@main
+    secrets: inherit
     permissions:
       # needed to detect changed files
       contents: read
